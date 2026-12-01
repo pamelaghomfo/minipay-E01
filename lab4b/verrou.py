@@ -21,6 +21,13 @@ class ServiceVerrou:
         self.detenteur, self.expire_a = client, self.horloge() + bail
         return self.jeton
 
+    def renouveler(self, client, jeton, bail):
+        """Prolonge le bail d'un détenteur valide (sans changer le jeton)."""
+        if self.detenteur == client and self.jeton == jeton and self.horloge() < self.expire_a:
+            self.expire_a = self.horloge() + bail
+            return True
+        return False
+
     def liberer(self, client, jeton):
         if self.detenteur == client and jeton == self.jeton:
             self.detenteur = None

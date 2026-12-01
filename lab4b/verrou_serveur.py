@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Service de verrou et stockage exposés en HTTP (pour expérimenter avec curl).
 Usage : python3 verrou_serveur.py [port] [--sans-cloture]
-  POST /acquerir {"client": "A", "bail": 10}  -> {"jeton": n} ou 409
-  POST /liberer  {"client": "A", "jeton": n}
-  POST /ecrire   {"jeton": n, "valeur": "x"} -> 200 ou 409 (jeton périmé)
+  POST /acquerir   {"client": "A", "bail": 10}             -> {"jeton": n} ou 409
+  POST /renouveler {"client": "A", "jeton": n, "bail": 10} -> {"ok": True, "jeton": n} ou 409
+  POST /liberer    {"client": "A", "jeton": n}
+  POST /ecrire     {"jeton": n, "valeur": "x"}             -> 200 ou 409 (jeton périmé)
   GET  /etat"""
 import sys
 from flask import Flask, jsonify, request
@@ -16,6 +17,12 @@ V, S = ServiceVerrou(), Stockage("--sans-cloture" not in sys.argv)
 def acquerir():
     d = request.get_json(); j = V.acquerir(d["client"], float(d.get("bail", 10)))
     return (jsonify(jeton=j), 200) if j else (jsonify(erreur="verrou occupé"), 409)
+
+@app.post("/renouveler")
+def renouveler():
+    d = request.get_json()
+    ok = V.renouveler(d["client"], d["jeton"], float(d.get("bail", 10)))
+    return (jsonify(ok=True, jeton=V.jeton), 200) if ok else (jsonify(erreur="bail expiré ou détenteur invalide"), 409)
 
 @app.post("/liberer")
 def liberer():
