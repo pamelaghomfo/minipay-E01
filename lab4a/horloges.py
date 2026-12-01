@@ -45,3 +45,41 @@ def comparer(a, b):
     if all(x <= y for x, y in zip(a, b)): return "avant"
     if all(x >= y for x, y in zip(a, b)): return "apres"
     return "concurrent"
+
+
+# ==================== AJOUT DÉFI AVANCÉ (PARTIE 1) ====================
+def ordre_total(trace, n):
+    """Retourne les événements triés par (estampille de Lamport, numéro du processus)."""
+    L = lamport(trace, n)
+    indices = sorted(range(len(trace)), key=lambda i: (L[i], trace[i][1]))
+    return [(i, trace[i], L[i]) for i in indices]
+
+
+# ==================== AJOUT DÉFI AVANCÉ (PARTIE 2) ====================
+def verifier_causalite(trace, n):
+    """Vérifie automatiquement que l'ordre total respecte la causalité (ordre local + messages)."""
+    ordre = ordre_total(trace, n)
+    position = {idx_orig: rang for rang, (idx_orig, _, _) in enumerate(ordre)}
+
+    # 1. Vérification de l'ordre interne sur chaque processus
+    dernier_par_proc = {}
+    for idx_orig, ev in enumerate(trace):
+        p = ev[1]
+        if p in dernier_par_proc:
+            prev_idx = dernier_par_proc[p]
+            if position[prev_idx] >= position[idx_orig]:
+                return False, f"Violation locale sur P{p} : #{prev_idx} après #{idx_orig}"
+        dernier_par_proc[p] = idx_orig
+
+    # 2. Vérification de la causalité des messages (envoi avant réception)
+    envois = {}
+    for idx_orig, ev in enumerate(trace):
+        if ev[0] == "envoi":
+            envois[ev[2]] = idx_orig
+        elif ev[0] == "reception":
+            msg = ev[2]
+            idx_envoi = envois[msg]
+            if position[idx_envoi] >= position[idx_orig]:
+                return False, f"Violation message '{msg}' : envoi #{idx_envoi} après réception #{idx_orig}"
+
+    return True, "Causalité respectée à 100 % (ordre local + tous les messages)."
