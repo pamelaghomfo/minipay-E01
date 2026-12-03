@@ -15,20 +15,24 @@ from flask import Flask, jsonify, request
 app = Flask(__name__)
 verrou = threading.Lock()
 FILES = {}        # nom -> {"msgs": {msg_id: {...}}, "suivant": int, "livraisons": int}
+paiements_rebuts = {}
 
 def etat(nom):
-    return FILES.setdefault(nom, {"msgs": {}, "suivant": 1, "livraisons": 0})
+    return FILES.setdefault(nom, {"msgs": {}, "suivant": 1, "livraisons": 0}) #setDefaut initialise le dictionnaire si il est vide
 
 @app.post("/publier/<nom>")
 def publier(nom):
+    print(nom, str(verrou))
     with verrou:
         f = etat(nom); mid = f["suivant"]; f["suivant"] += 1
+        print(f)
         f["msgs"][mid] = {"corps": request.get_json(), "visible_a": 0.0, "essais": 0}
     return jsonify(msg_id=mid), 201
 
 @app.get("/consommer/<nom>")
 def consommer(nom):
     vis = float(request.args.get("visibilite", 5))
+    print("Vis : ",vis)
     maintenant = time.time()
     with verrou:
         f = etat(nom)
@@ -38,6 +42,12 @@ def consommer(nom):
                 m["visible_a"] = maintenant + vis      # invisible pendant 'vis' secondes
                 m["essais"] += 1; f["livraisons"] += 1
                 return jsonify(msg_id=mid, corps=m["corps"], essai=m["essais"])
+    return "", 204
+
+@app.get("/rebus/<nom>")
+def rebus(nom):
+    f = etat(nom)
+    print("Requete rebus", request.get_json())
     return "", 204
 
 @app.post("/ack/<nom>/<int:mid>")

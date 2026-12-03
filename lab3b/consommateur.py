@@ -13,8 +13,11 @@ PLANTE = "--plante-avant-ack" in sys.argv
 DEDUP = "--sans-idempotence" not in sys.argv
 db = sqlite3.connect("consommateur.db"); db.execute("CREATE TABLE IF NOT EXISTS vus(id TEXT PRIMARY KEY)")
 db.execute("CREATE TABLE IF NOT EXISTS sms(id TEXT, texte TEXT)")
+db.execute
+
 
 def traiter(ev):
+    print("Valeur ev :", ev)
     if DEDUP and db.execute("SELECT 1 FROM vus WHERE id=?", (ev["id"],)).fetchone():
         print("  doublon ignoré :", ev["id"]); return
     db.execute("INSERT OR IGNORE INTO vus VALUES(?)", (ev["id"],))
@@ -25,9 +28,14 @@ vides = 0
 while vides < 4:
     r = requests.get(URL + "/consommer/paiements", params={"visibilite": 2}, timeout=2)
     if r.status_code == 204:
-        vides += 1; time.sleep(1); continue
+        vides += 1; 
+        time.sleep(1); 
+        continue
     vides = 0; m = r.json(); print("reçu msg", m["msg_id"], "essai", m["essai"])
+    print("m : ", m)
     traiter(m["corps"])
+    if m["essai"] == 1:
+        requests.get("%s/rebus/%d" % (URL, m["msg_id"]), timeout=2)
     if PLANTE and m["essai"] == 1:
         print("  *** crash simulé avant l'ack ***"); continue
     requests.post("%s/ack/paiements/%d" % (URL, m["msg_id"]), timeout=2)
