@@ -35,7 +35,7 @@ def reessayer(fonction, essais=4, base=0.2, plafond=2.0, dormir=time.sleep, dela
 class Disjoncteur:
     FERME, OUVERT, SEMI = "FERME", "OUVERT", "SEMI-OUVERT"
 
-    def __init__(self, seuil=3, delai=5.0, horloge=time.monotonic):
+    def __init__(self, seuil=10, delai=5.0, horloge=time.monotonic):
         self.seuil, self.delai, self.horloge = seuil, delai, horloge
         self.etat, self.echecs, self.ouvert_a = self.FERME, 0, 0.0
 

@@ -1,0 +1,79 @@
+Délai : 1 seconde 
+
+	#seuil=2, delai=1.0
+
+	naïf                         succès  32  échecs  18  durée 0.19 s
+
+	réessais (4 essais)          succès  49  échecs   1  durée 0.84 s
+
+	réessais + disjoncteur       succès  50  échecs   0  durée 1.11 s
+
+	compteur côté service : {'appels': 194, 'erreur': 30.0, 'latence': 0.0}
+
+
+
+	#seuil=5, delai=1.0
+
+	naïf                         succès  34  échecs  16  durée 0.19 s
+
+	réessais (4 essais)          succès  50  échecs   0  durée 1.77 s
+
+	réessais + disjoncteur       succès  34  échecs  16  durée 0.58 s
+
+	compteur côté service : {'appels': 180, 'erreur': 30.0, 'latence': 0.0}
+
+
+
+	#seuil=10, delai=1.0
+
+
+	naïf                         succès  33  échecs  17  durée 0.18 s
+
+	réessais (4 essais)          succès  49  échecs   1  durée 0.56 s
+
+	réessais + disjoncteur       succès  16  échecs  34  durée 0.41 s
+
+	compteur côté service : {'appels': 136, 'erreur': 30.0, 'latence': 0.0}
+	
+
+Délai : 5 secondes 
+
+
+	#seuil=2, delai=5.0
+
+	naïf                         succès  35  échecs  15  durée 0.22 s
+
+	réessais (4 essais)          succès  48  échecs   2  durée 1.05 s
+
+	réessais + disjoncteur       succès  22  échecs  28  durée 0.58 s
+
+	compteur côté service : {'appels': 149, 'erreur': 30.0, 'latence': 0.0}
+	
+
+
+	#seuil=5, delai=5.0
+
+	naïf                         succès  41  échecs   9  durée 0.19 s
+
+	réessais (4 essais)          succès  50  échecs   0  durée 1.17 s
+
+	réessais + disjoncteur       succès   2  échecs  48  durée 0.11 s
+
+	compteur côté service : {'appels': 124, 'erreur': 30.0, 'latence': 0.0}
+
+
+
+
+	#seuil=10, delai=5.0
+
+
+	naïf                         succès  35  échecs  15  durée 0.21 s
+
+	réessais (4 essais)          succès  50  échecs   0  durée 1.21 s
+
+	réessais + disjoncteur       succès  50  échecs   0  durée 0.54 s
+
+	compteur côté service : {'appels': 188, 'erreur': 30.0, 'latence': 0.0}
+
+	
+

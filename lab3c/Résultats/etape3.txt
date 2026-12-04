@@ -1,0 +1,5 @@
+1. Le delai de Gigue est tiré à la ligne 29 par l'instruction "d = random.uniform(0, min(plafond, base * 2 ** k))". On observe bien le calcul base x 2 puissance k et le choix aléatoire de delai dans la plage
+
+2. le disjoncteur compte les essais à la ligne 21 de reessayer "for k in range(essais):". Cette boucle for vas incrémenter la variable k des essais tant qu'il y aura des échec. Nombre max d'essais = 4
+
+3. Reessayer ne réessaie pas lorsque l'exception est DisjoncteurOuvert car le faire serait inutile et redondant. Le disjoncteur s'ouvre lorsque le système détecte une panne générale ou anormalement longue, et pour éviter de saturer un système qui ne fonctionne déjà pas, il bloque tous les processus le temps de se rassurer de la reprise du service défaillant. une fois que le service est prêt, le disjoncteur se ferme.

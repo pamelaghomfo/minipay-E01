@@ -1,0 +1,7 @@
+naïf                         succès  33  échecs  17  durée 0.18 s
+
+réessais (4 essais)          succès  50  échecs   0  durée 0.81 s
+
+réessais + disjoncteur       succès  50  échecs   0  durée 1.06 s
+
+compteur côté service : {'appels': 191, 'erreur': 30.0, 'latence': 0.0}
