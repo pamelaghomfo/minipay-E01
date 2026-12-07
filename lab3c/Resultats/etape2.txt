@@ -1,0 +1,13 @@
+omgba@omgba-Virtual-Machine:~/Documents/Système Distribués/minipay-E01/lab3c$ curl -s -X POST localhost:7100/reglage -H "Content-Type: application/json" -d '{"erreur":100,"latence":0,"appels":0}'
+127.0.0.1 - - [07/Dec/2026 08:36:08] "POST /reglage HTTP/1.1" 200 -
+{"appels":0,"erreur":100,"latence":0}
+omgba@omgba-Virtual-Machine:~/Documents/Système Distribués/minipay-E01/lab3c$ python3 client_resilient.py http://127.0.0.1:7100 50
+
+naïf                         succès   0  échecs  50  durée 0.18 s
+
+réessais (4 essais)          succès   0  échecs  50  durée 9.06 s
+
+réessais + disjoncteur       succès   0  échecs  50  durée 0.08 s
+
+compteur côté service : {'appels': 253, 'erreur': 100, 'latence': 0}
+

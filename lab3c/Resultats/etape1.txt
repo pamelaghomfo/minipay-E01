@@ -1,0 +1,10 @@
+omgba@omgba-Virtual-Machine:~/Documents/Système Distribués/minipay-E01/lab3c$ python3 client_resilient.py http://127.0.0.1:7100 50
+
+naïf                         succès  38  échecs  12  durée 0.17 s
+
+réessais (4 essais)          succès  50  échecs   0  durée 0.87 s
+
+réessais + disjoncteur       succès  10  échecs  40  durée 0.39 s
+
+compteur côté service : {'appels': 137, 'erreur': 30.0, 'latence': 0.0}
+
