@@ -35,6 +35,20 @@ class Magasin:
             for i in choisies: self.rep[i][cle] = meilleure
         return meilleure[1]
 
+    def anti_entropie(self):
+        """Synchronise toutes les répliques vivantes sur la version la plus récente de chaque clé."""
+        vivants = [i for i in range(self.n) if self.vivant[i]]
+        cles = set()
+        for i in vivants:
+            cles.update(self.rep[i].keys())
+        for cle in cles:
+            meilleure = max(
+                (self.rep[i].get(cle, (0, None)) for i in vivants),
+                key=lambda t: t[0],
+            )
+            for i in vivants:
+                self.rep[i][cle] = meilleure
+
 
 class PrimaireSecondaires:
     """Réplication asynchrone : le primaire répond tout de suite ; les secondaires reçoivent
