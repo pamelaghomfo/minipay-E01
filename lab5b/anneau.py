@@ -29,3 +29,19 @@ class Anneau:
     def responsable(self, cle):
         i = bisect.bisect(self.points, h(cle)) % len(self.points)
         return self.proprietaire[self.points[i]]
+
+    def repliques(self, cle, k):
+        """Renvoie les k nœuds physiques distincts successifs sur l'anneau."""
+        if not self.points or k <= 0:
+            return []
+        nb_noeuds = len(set(self.proprietaire.values()))
+        cible = min(k, nb_noeuds)
+        i = bisect.bisect(self.points, h(cle)) % len(self.points)
+        resultat, vus = [], set()
+        while len(resultat) < cible:
+            noeud = self.proprietaire[self.points[i]]
+            if noeud not in vus:
+                vus.add(noeud)
+                resultat.append(noeud)
+            i = (i + 1) % len(self.points)
+        return resultat
