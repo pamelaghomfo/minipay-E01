@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "chapitre": 4,
+  "equipe": "E01",
+  "membre": "GHOMFO Odette Pamela",
+  "date_utc": "2026-12-31T03:23:39+00:00",
+  "parametres": {
+    "timeout_s": 2,
+    "delai_serveur_s": 3,
+    "montant": 8000
+  },
+  "parametres_chapitre": {
+    "graine_raft": 879,
+    "noeuds": 3,
+    "graine_trace": 763201
+  },
+  "mesures": {
+    "election_1er_leader_ms": 180,
+    "reelection_ms": 185,
+    "chaos_elections": 27,
+    "chaos_commandes_validees": 45,
+    "duree_s": 0.56
+  },
+  "resultats": {
+    "lamport_ok": true,
+    "vecteurs_ok": true,
+    "verrou_bail_ok": true,
+    "cloture_ok": true,
+    "raft_election_ok": true,
+    "raft_panne_leader_ok": true,
+    "raft_partition_ok": true,
+    "raft_sans_quorum_ok": true,
+    "raft_chaos_ok": true
+  },
+  "git": {
+    "commits": "50",
+    "auteur": "pamelaghomfo"
+  },
+  "environnement": {
+    "python": "3.10.4",
+    "systeme": "Windows",
+    "hote": "d5719c32f0"
+  },
+  "empreinte": "f98439afa2a106ab9b77558c146676c1b6741dad933640c9a9b21b0062b697c5"
+}
